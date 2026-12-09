@@ -70,10 +70,11 @@ def main():
         in_path = argv[1]
         out_path = argv[2]
     else:
-        in_dir = "/input"
+        in_dir = os.environ.get("MAKEFUN_INPUT_DIR", "/input")
         name = os.listdir(in_dir)[0]
         in_path = os.path.join(in_dir, name)
-        out_path = os.path.join("/output", os.path.splitext(name)[0] + ".out")
+        out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+        out_path = os.path.join(out_dir, os.path.splitext(name)[0] + ".out")
     data = open(in_path, "rb").read().split()
     nums = list(map(int, data))
     n = nums[0]
